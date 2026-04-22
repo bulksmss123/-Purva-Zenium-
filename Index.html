@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Purva Zenium | Premium Real Estate by GETTA BUSINESS VENTURES</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefef7;
+      color: #1e2a32;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Nav */
+    .navbar {
+      background: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03), 0 2px 4px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 18px 0;
+    }
+    .logo h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #B8860B, #D4AF37);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo p {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #4a5b6b;
+      letter-spacing: 0.3px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1e2a32;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #D4AF37;
+      border-bottom: 2px solid #D4AF37;
+      padding-bottom: 4px;
+    }
+    .mobile-menu {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section with image */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      color: white;
+    }
+    .hero-content {
+      max-width: 700px;
+    }
+    .hero-content h2 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 28px;
+      opacity: 0.9;
+    }
+    .hero-badge {
+      background: rgba(212,175,55,0.9);
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    .btn {
+      background: #D4AF37;
+      color: #1e2a32;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.25s;
+      border: none;
+      font-size: 1rem;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #D4AF37;
+      color: #D4AF37;
+      margin-left: 12px;
+    }
+    .btn-outline:hover {
+      background: #D4AF37;
+      color: #1e2a32;
+    }
+    .btn:hover {
+      background: #b8922e;
+      transform: translateY(-2px);
+    }
+
+    /* section styling */
+    section {
+      padding: 80px 0;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 48px;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      width: 60px;
+      height: 4px;
+      background: #D4AF37;
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      border-radius: 2px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .info-card {
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+      transition: 0.2s;
+    }
+    .contact-detail {
+      margin: 24px 0;
+      display: flex;
+      gap: 20px;
+      flex-direction: column;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 1.1rem;
+    }
+    .contact-item i {
+      width: 42px;
+      height: 42px;
+      background: #f5f0e3;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #D4AF37;
+      font-size: 1.3rem;
+    }
+    .address-block {
+      background: #f8f5ef;
+      padding: 20px;
+      border-radius: 20px;
+      margin-top: 16px;
+    }
+    /* cards */
+    .feature-grid {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .feature-card {
+      flex: 1;
+      min-width: 220px;
+      background: white;
+      padding: 28px 20px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      transition: all 0.2s;
+      border: 1px solid #eeece4;
+    }
+    .feature-card i {
+      font-size: 2.5rem;
+      color: #D4AF37;
+      margin-bottom: 18px;
+    }
+    .feature-card h4 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    /* Page content for privacy, terms etc */
+    .page-card {
+      background: white;
+      border-radius: 28px;
+      padding: 40px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    }
+    .page-card h2 {
+      margin: 28px 0 16px 0;
+      color: #B8860B;
+    }
+    .page-card p, .page-card ul {
+      margin-bottom: 18px;
+      line-height: 1.6;
+      color: #2c3e44;
+    }
+    .page-card ul {
+      padding-left: 24px;
+    }
+    footer {
+      background: #11191f;
+      color: #cddde9;
+      padding: 48px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-logo h3 {
+      color: #D4AF37;
+      margin-bottom: 12px;
+    }
+    .footer-links a {
+      color: #cddde9;
+      text-decoration: none;
+      display: block;
+      margin: 8px 0;
+      transition: 0.2s;
+    }
+    .footer-links a:hover {
+      color: #D4AF37;
+    }
+    .copyright {
+      border-top: 1px solid #2a3a44;
+      padding-top: 28px;
+      text-align: center;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu {
+        display: block;
+      }
+      .nav-links.show {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        background: white;
+        padding: 20px 0;
+        gap: 18px;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .hero-content h2 {
+        font-size: 2.2rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+    img.mock-img {
+      width: 100%;
+      border-radius: 24px;
+      object-fit: cover;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+    }
+    .badge-gold {
+      background: #D4AF3722;
+      color: #8a6d1c;
+      border-radius: 100px;
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .contact-phone {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #B8860B;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<div class="navbar">
+  <div class="container nav-flex">
+    <div class="logo">
+      <h1>Purva Zenium</h1>
+      <p>Powered by GETTA BUSINESS VENTURES</p>
+    </div>
+    <div class="mobile-menu" id="mobileMenuBtn">
+      <i class="fas fa-bars"></i>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" data-page="home" class="active">Home</a></li>
+      <li><a href="#" data-page="about">About</a></li>
+      <li><a href="#" data-page="contact">Contact</a></li>
+      <li><a href="#" data-page="privacy">Privacy Policy</a></li>
+      <li><a href="#" data-page="terms">Terms & Conditions</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Main dynamic content area -->
+<main id="mainContent">
+  <!-- HOME PAGE (Default) -->
+  <div id="home-page">
+    <!-- Hero Section with building image -->
+    <div class="hero">
+      <div class="container hero-content">
+        <div class="hero-badge"><i class="fas fa-building"></i> Premium Real Estate | Bengaluru</div>
+        <h2>Purva Zenium<br>Where Luxury Meets Serenity</h2>
+        <p>Powered by GETTA BUSINESS VENTURES PRIVATE LIMITED — Discover unmatched living experience in Yeshwanthpur.</p>
+        <a href="#" data-page="contact" class="btn">Inquire Now <i class="fas fa-arrow-right"></i></a>
+        <a href="#" data-page="about" class="btn-outline btn">Explore Project</a>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Project Highlight -->
+      <section>
+        <h3 class="section-title">Prime Location • Yeshwanthpur</h3>
+        <div class="grid-2">
+          <div>
+            <p style="font-size:1.1rem; margin-bottom:16px;"><strong>Purva Zenium</strong> stands tall at the heart of Bengaluru's most connected micro-market. Ground floor Survey No 269/3, Door No 1302, 6th Cross Road, KN Extension, Yeshwanthpur – a landmark of architectural brilliance.</p>
+            <p>Experience thoughtfully designed residences, lush landscapes, and world-class amenities. Perfectly poised for those who seek elegance and convenience. Just minutes from metro, tech parks, and commercial hubs.</p>
+            <div class="contact-detail" style="margin-top: 24px;">
+              <div class="contact-item"><i class="fas fa-phone-alt"></i> <span><strong>Call us</strong> <br> +91 9606904856</span></div>
+              <div class="contact-item"><i class="fas fa-envelope"></i> <span><strong>Email</strong> <br> drharish77@gmail.com</span></div>
+              <div class="address-block"><i class="fas fa-map-marker-alt" style="color:#D4AF37; margin-right:10px;"></i> <strong>Address:</strong> Ground floor Survey No 269/3, Door No 1302, 6th Cross Road, KN EXTENTION, Yeshwanthpur, Bengaluru</div>
+            </div>
+          </div>
+          <div>
+            <img class="mock-img" src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Luxury real estate visualization">
+          </div>
+        </div>
+      </section>
+
+      <!-- Features / Amenities -->
+      <section>
+        <h3 class="section-title">World-Class Amenities</h3>
+        <div class="feature-grid">
+          <div class="feature-card"><i class="fas fa-dumbbell"></i><h4>Fitness Center</h4><p>State-of-art gym & yoga deck</p></div>
+          <div class="feature-card"><i class="fas fa-swimming-pool"></i><h4>Swimming Pool</h4><p>Infinity-edge pool with cabanas</p></div>
+          <div class="feature-card"><i class="fas fa-tree"></i><h4>Landscaped Gardens</h4><p>Lush green zen gardens</p></div>
+          <div class="feature-card"><i class="fas fa-shield-alt"></i><h4>24/7 Security</h4><p>Smart surveillance & access</p></div>
+        </div>
+      </section>
+
+      <!-- Powered by + contact snippet -->
+      <section style="background: #f9f7f2; border-radius: 40px; margin-bottom: 40px;">
+        <div class="grid-2" style="padding: 20px 0;">
+          <div>
+            <span class="badge-gold"><i class="fas fa-crown"></i> Authorised Partner</span>
+            <h3 style="font-size:1.9rem; margin: 20px 0 12px;">GETTA BUSINESS VENTURES PRIVATE LIMITED</h3>
+            <p>Delivering excellence in real estate with transparency, innovation, and commitment. As the driving force behind Purva Zenium, we ensure every detail exceeds expectations.</p>
+          </div>
+          <div style="text-align:center;">
+            <i class="fas fa-handshake" style="font-size:4rem; color:#D4AF37; opacity:0.7;"></i>
+            <p style="margin-top: 12px;"><strong>Your trusted realty partner</strong></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ABOUT PAGE (hidden initially) -->
+  <div id="about-page" style="display:none;">
+    <div class="container" style="padding: 60px 0;">
+      <div class="page-card">
+        <h1 style="font-size:2rem;">About Purva Zenium</h1>
+        <div style="display:flex; flex-wrap:wrap; gap:30px; margin: 30px 0;">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" style="border-radius: 28px; width:100%; max-width:450px; object-fit:cover;" alt="Modern Building">
+          <div style="flex:1">
+            <p><strong>Purva Zenium</strong> is a landmark residential development located in the thriving neighborhood of Yeshwanthpur, Bengaluru. Meticulously crafted for contemporary urban lifestyles, the project offers premium apartments with exquisite finishes and spacious layouts.</p>
+            <p>Powered by <strong>GETTA BUSINESS VENTURES PRIVATE LIMITED</strong>, we bring together decades of real estate expertise, ethical practices, and a passion for creating dream homes. Our mission is to redefine urban living through sustainable design, prime connectivity, and holistic communities.</p>
+            <p><i class="fas fa-check-circle" style="color:#D4AF37;"></i> Survey No 269/3, Door No 1302, 6th Cross Road, KN Extension<br>
+            <i class="fas fa-check-circle" style="color:#D4AF37;"></i> Strategic location - Near Metro, railway station, Manyata Tech Park<br>
+            <i class="fas fa-check-circle" style="color:#D4AF37;"></i> RERA registered & fully compliant</p>
+          </div>
+        </div>
+        <h2>Why Choose Us?</h2>
+        <div class="feature-grid" style="margin-top: 20px;">
+          <div class="feature-card"><i class="fas fa-chart-line"></i><h4>High Appreciation</h4><p>Yeshwanthpur growth corridor</p></div>
+          <div class="feature-card"><i class="fas fa-hand-holding-usd"></i><h4>Flexible Payment</h4><p>Customized plans</p></div>
+          <div class="feature-card"><i class="fas fa-gavel"></i><h4>Clear Titles</h4><p>Legal due diligence</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT PAGE -->
+  <div id="contact-page" style="display:none;">
+    <div class="container" style="padding: 60px 0;">
+      <div class="page-card">
+        <h1>Get In Touch</h1>
+        <div class="grid-2" style="margin-top: 24px;">
+          <div>
+            <p style="font-size:1.2rem; margin-bottom: 20px;">We’d love to hear from you. Schedule a site visit or request a detailed brochure.</p>
+            <div class="contact-item"><i class="fas fa-phone-alt"></i> <div><strong>Phone</strong><br>+91 9606904856</div></div>
+            <div class="contact-item"><i class="fas fa-envelope"></i> <div><strong>Email</strong><br>drharish77@gmail.com</div></div>
+            <div class="contact-item"><i class="fas fa-map-pin"></i> <div><strong>Project Address</strong><br>Ground floor Survey No 269/3, Door No 1302, 6th Cross Road, KN EXTENTION, Yeshwanthpur, Bengaluru - 560022</div></div>
+            <div style="margin-top: 28px;">
+              <iframe src="https://maps.google.com/maps?q=Yeshwanthpur+Bengaluru&output=embed" width="100%" height="200" style="border:0; border-radius: 20px;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+          </div>
+          <div>
+            <form id="inquiryForm" style="background:#faf8f2; padding: 28px; border-radius: 28px;">
+              <h3>Send an inquiry</h3>
+              <input type="text" placeholder="Your Name" required style="width:100%; margin: 12px 0; padding: 14px; border-radius: 40px; border:1px solid #ddd;">
+              <input type="email" placeholder="Email Address" required style="width:100%; margin: 12px 0; padding: 14px; border-radius: 40px; border:1px solid #ddd;">
+              <input type="tel" placeholder="Phone" style="width:100%; margin: 12px 0; padding: 14px; border-radius: 40px; border:1px solid #ddd;">
+              <textarea rows="3" placeholder="Message" style="width:100%; margin: 12px 0; padding: 14px; border-radius: 20px; border:1px solid #ddd;"></textarea>
+              <button type="submit" class="btn" style="width:100%;">Send Message <i class="fas fa-paper-plane"></i></button>
+              <p style="font-size:0.75rem; margin-top: 12px;">We'll get back within 24 hours</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVACY POLICY PAGE -->
+  <div id="privacy-page" style="display:none;">
+    <div class="container" style="padding: 60px 0;">
+      <div class="page-card">
+        <h1>Privacy Policy</h1>
+        <p><strong>Last updated:</strong> April 2026</p>
+        <p>GETTA BUSINESS VENTURES PRIVATE LIMITED ("we", "our", "us") respects your privacy. This policy describes how we collect, use, and protect your personal information when you interact with our website or real estate services related to Purva Zenium.</p>
+        <h2>Information Collection</h2>
+        <p>We collect personal data such as name, email address, phone number, and inquiry details when you fill out forms, contact us via email or phone. We also gather property preferences to serve you better.</p>
+        <h2>Use of Information</h2>
+        <p>Your data helps us respond to inquiries, schedule site visits, share project updates, and comply with legal requirements. We do not sell or rent your personal data to third parties.</p>
+        <h2>Data Security</h2>
+        <p>We implement industry-standard security measures to safeguard your information against unauthorized access. However, no internet transmission is 100% secure.</p>
+        <h2>Cookies</h2>
+        <p>Our website may use cookies to enhance user experience. You can adjust browser settings to disable cookies.</p>
+        <h2>Contact Us</h2>
+        <p>For privacy-related concerns, please contact us at drharish77@gmail.com or call +91 9606904856.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TERMS & CONDITIONS PAGE -->
+  <div id="terms-page" style="display:none;">
+    <div class="container" style="padding: 60px 0;">
+      <div class="page-card">
+        <h1>Terms & Conditions</h1>
+        <p>Welcome to Purva Zenium website operated by GETTA BUSINESS VENTURES PRIVATE LIMITED. By accessing this site, you agree to the following terms.</p>
+        <h2>Use of Content</h2>
+        <p>All information, images, and project details are for general informational purposes. We reserve the right to modify specifications, pricing, or availability without prior notice. Actual development may differ from artistic impressions.</p>
+        <h2>No Warranties</h2>
+        <p>While we strive for accuracy, we do not guarantee that the content is error-free or complete. The property details are subject to RERA guidelines and final builder agreements.</p>
+        <h2>Limitation of Liability</h2>
+        <p>GETTA BUSINESS VENTURES PRIVATE LIMITED shall not be held liable for any direct or indirect damages arising from the use of this website or reliance on the information provided.</p>
+        <h2>Governing Law</h2>
+        <p>These terms are governed by the laws of India, and any disputes shall be subject to the jurisdiction of Bengaluru courts.</p>
+        <h2>Contact</h2>
+        <p>For any clarification, please reach out to us via email: drharish77@gmail.com</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-logo">
+        <h3>Purva Zenium</h3>
+        <p>Powered by GETTA BUSINESS VENTURES PRIVATE LIMITED</p>
+        <p style="margin-top: 12px;"><i class="fas fa-map-marker-alt"></i> #1302, 6th Cross, KN Ext, Yeshwanthpur</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#" data-page="home">Home</a>
+        <a href="#" data-page="about">About</a>
+        <a href="#" data-page="contact">Contact</a>
+        <a href="#" data-page="privacy">Privacy</a>
+        <a href="#" data-page="terms">Terms</a>
+      </div>
+      <div class="footer-links">
+        <h4>Reach Us</h4>
+        <a href="tel:+919606904856"><i class="fas fa-phone"></i> +91 9606904856</a>
+        <a href="mailto:drharish77@gmail.com"><i class="fas fa-envelope"></i> drharish77@gmail.com</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 Purva Zenium. All rights reserved.</span>
+      <span>Powered by <strong>GETTA BUSINESS VENTURES PRIVATE LIMITED</strong></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const navLinks = document.getElementById('navLinks');
+  mobileBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('show');
+  });
+
+  // Page navigation function
+  function showPage(pageId) {
+    const pages = ['home-page', 'about-page', 'contact-page', 'privacy-page', 'terms-page'];
+    pages.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    });
+    const activePage = document.getElementById(pageId);
+    if (activePage) activePage.style.display = 'block';
+    // update active nav style
+    const allLinks = document.querySelectorAll('.nav-links a');
+    allLinks.forEach(link => {
+      link.classList.remove('active');
+      const dataPage = link.getAttribute('data-page');
+      if ((dataPage === 'home' && pageId === 'home-page') ||
+          (dataPage === 'about' && pageId === 'about-page') ||
+          (dataPage === 'contact' && pageId === 'contact-page') ||
+          (dataPage === 'privacy' && pageId === 'privacy-page') ||
+          (dataPage === 'terms' && pageId === 'terms-page')) {
+        link.classList.add('active');
+      }
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // event delegation for dynamic links (including footer & nav)
+  document.body.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-page]');
+    if (link && link.getAttribute('data-page')) {
+      e.preventDefault();
+      const pageName = link.getAttribute('data-page');
+      let targetId = '';
+      if (pageName === 'home') targetId = 'home-page';
+      else if (pageName === 'about') targetId = 'about-page';
+      else if (pageName === 'contact') targetId = 'contact-page';
+      else if (pageName === 'privacy') targetId = 'privacy-page';
+      else if (pageName === 'terms') targetId = 'terms-page';
+      if (targetId) showPage(targetId);
+      // close mobile menu after click
+      if (navLinks.classList.contains('show')) navLinks.classList.remove('show');
+    }
+  });
+
+  // default: show home
+  showPage('home-page');
+
+  // simple contact form alert (demo)
+  const inquiryForm = document.getElementById('inquiryForm');
+  if(inquiryForm){
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you for your interest! Our real estate expert will contact you shortly.');
+      inquiryForm.reset();
+    });
+  }
+</script>
+</body>
+</html>
